@@ -1,1 +1,1 @@
-# Semantic Segmentation Networks
+# Gated-SCNN
