@@ -39,9 +39,9 @@ Key points:
 * RoI Align used instead of RoI Pooling to preserve spatial orientation of features without information loss. 
 * Class and mask prediction occur **separately**. A mask is predicted for each class, and the model relies solely on the classification branch to predict the category. 
  
-[Paper](https://arxiv.org/pdf/1703.06870)
-[Official Code](https://github.com/matterport/Mask_RCNN)
-[Community Code Implementations ](https://paperswithcode.com/paper/mask-r-cnn)
+* [Paper](https://arxiv.org/pdf/1703.06870)
+* [Official Code](https://github.com/matterport/Mask_RCNN)
+* [Community Code Implementations ](https://paperswithcode.com/paper/mask-r-cnn)
 
  
 
