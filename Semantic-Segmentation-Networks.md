@@ -23,9 +23,29 @@ Metrics Set:
 
 # Mask R-CNN
 
+Mask R-CNN is a 2017/2018 model built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance.
+
+Architecture: Uses a modified Faster R-CNN branch for the object detection part of the problem, and Fully Convolution Network (FCN) for semantic segmentation. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN. The two branches work in parallel. 
+
+* Object Detection Branch: The Faster R-CNN approach to bounding-box object recognition in two steps. 
+	1. Bounding box regression: extracting RoIs in the image using a separate Region Proposal Network (RPN) that proposes region proposals.
+	2. Classification of RoI: determining the class label for each RoI using RoIAlign (an improvement over Faster R-CNN’s RoI Pooling method).
+* Semantic Segmentation Branch: Outputs a binary mask for every RoI using pixel-to-pixel alignment using an FCN. This branch doesn’t use the detection information - bounding box or predicted class - to produce the mask since the two branches work in parallel. For a n-class classification problem, n binary masks are produced - one mask for each class. This is the key to good instance segmentation performance. Convolutional layers in the FCN are particularly useful since they retain spatial orientation information of pixels relative to each other, which is crucial to location-specific tasks like mask generation. 
+
+Key points: 
+* For each candidate object, Mask R-CNN outputs a class label, a bounding box offset, and an object mask. 
+* RoI Align used instead of RoI Pooling to preserve spatial orientation of features without information loss. 
+* Class and mask prediction occur **separately**. A mask is predicted for each class, and the model relies solely on the classification branch to predict the category. 
+ 
+[Paper](https://arxiv.org/pdf/1703.06870)
+[Official Code](https://github.com/matterport/Mask_RCNN)
+[Community Code Implementations ](https://paperswithcode.com/paper/mask-r-cnn)
+
+ 
+
 # U-Net
 ![Diagram of UNet](https://production-media.paperswithcode.com/methods/Screen_Shot_2020-07-07_at_9.08.00_PM_rpNArED.png)
 
-U-Net is a modified fully Convolutional Neural Network that was introduced for Semantic Segmentation in the medical field (tumour detection). The name of the network comes from the shape of the architecture which forms a 'U'. The architecture is made up of an encoder and a decoder. The encoder extracts features by downsampling the image various times using convolutional layers. The feature vector is then upsampled by decoder using deconvolutional layers. After upsampling, the resulting vector is mapped onto a 1x1 convolutional layer to map it onto a vector which masks the desired classes. Traditional networks at the time upsampled the extracted features directly which often led to loss of clarity in the upsampled picture. UNet solves this problem by implementing shortcut connections between corresponding encoder and decoder blocks. Downsampling occurs at each encoder block and each of these blovks send the features it is processing to the decoder block that is symmetrically opposite to it. This allows the decoder to upsample the images with the help of a 'blueprint', resulting in finer and more accurate results. 
+U-Net is a modified fully Convolutional Neural Network that was introduced for Semantic Segmentation in the medical field (tumour detection). The name of the network comes from the shape of the architecture which forms a 'U'. The architecture is made up of an encoder and a decoder. The encoder extracts features by downsampling the image various times using convolutional layers. The feature vector is then upsampled by decoder using deconvolutional layers. After upsampling, the resulting vector is mapped onto a 1x1 convolutional layer to map it onto a vector which masks the desired classes. Traditional networks at the time upsampled the extracted features directly which often led to loss of clarity in the upsampled picture. UNet solves this problem by implementing shortcut connections between corresponding encoder and decoder blocks. Downsampling occurs at each encoder block and each of these blocks send the features it is processing to the decoder block that is symmetrically opposite to it. This allows the decoder to upsample the images with the help of a 'blueprint', resulting in finer and more accurate results. 
 
 Paper: https://arxiv.org/abs/1505.04597v1
