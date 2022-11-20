@@ -1,4 +1,4 @@
-# Multi Level Pseudo Supervised Semantic Segmentation 
+> # Multi Level Pseudo Supervised Semantic Segmentation 
 Consists of a two network system that is used to alleviate annotation efforts for multi-cable mask datasets by implementing a method called pseudo-supervision. In this process, a model is trained with a limited dataset that uses Class Activation Mapping as a foundation to generate patch level segmentation masks. This process is streamlined using various procedures such as Progressive Dropout Attention and a classification gate mechanism to generate representative pseudo-masks for a given patch. The above procedure is the first phase, known as the classification phase (of two) in the model. The second phase, called the segmentation phase, involves training a semantic segmentation network using these generates pseudo-masks as supervision. These steps together coin the word "Pseudo-supervision".
 
 Models Used:
@@ -23,7 +23,7 @@ Metrics Set:
 
 # Mask R-CNN
 
-![Mask R-CNN Pipeline](https://miro.medium.com/max/720/1*ui1roGvi_F77TY07PdaI8w.webp)
+![Mask R-CNN Pipeline](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.mdpi.com%2F1424-8220%2F20%2F4%2F1010%2Fhtm&psig=AOvVaw1kzGWOe4MszAFBUDADAYjj&ust=1669072222506000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCJjLj9rwvfsCFQAAAAAdAAAAABAE)
 
 Mask R-CNN is a 2017/2018 model built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN.
 
