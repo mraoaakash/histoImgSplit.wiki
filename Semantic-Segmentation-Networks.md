@@ -22,3 +22,10 @@ Metrics Set:
 # Feature Pyramid Networks
 
 # Mask R-CNN
+
+# UNet
+![Diagram of UNet](https://production-media.paperswithcode.com/methods/Screen_Shot_2020-07-07_at_9.08.00_PM_rpNArED.png)
+
+UNet is a modified fully Convolutional Neural Network that was introduced for Semantic Segmentation in the medical field (tumour detection). The name of the network comes from the shape of the architecture which forms a 'U'. The architecture is made up of an encoder and a decoder. The encoder extracts features by downsampling the image various times using convolutional layers. The feature vector is then upsampled by decoder using deconvolutional layers. After upsampling, the resulting vector is mapped onto a 1x1 convolutional layer to map it onto a vector which masks the desired classes. Traditional networks at the time upsampled the extracted features directly which often led to loss of clarity in the upsampled picture. UNet solves this problem by implementing shortcut connections between corresponding encoder and decoder blocks. Downsampling occurs at each encoder block and each of these blovks send the features it is processing to the decoder block that is symmetrically opposite to it. This allows the decoder to upsample the images with the help of a 'blueprint', resulting in finer and more accurate results. 
+
+Paper: https://arxiv.org/abs/1505.04597v1
