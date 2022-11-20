@@ -23,7 +23,7 @@ Metrics Set:
 
 # Mask R-CNN
 
-![Mask R-CNN Pipeline] (https://miro.medium.com/max/720/1*ui1roGvi_F77TY07PdaI8w.webp)
+![Mask R-CNN Pipeline](https://miro.medium.com/max/720/1*ui1roGvi_F77TY07PdaI8w.webp)
 
 Mask R-CNN is a 2017/2018 model built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN.
 
