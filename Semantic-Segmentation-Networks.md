@@ -23,25 +23,27 @@ Metrics Set:
 
 # Mask R-CNN
 
-![Mask R-CNN Pipeline](https://miro.medium.com/max/720/1*QaPtdVXIeIdFhbW0Ac7tNA.webp)
+<p align="center">
+<img src="https://miro.medium.com/max/720/1*QaPtdVXIeIdFhbW0Ac7tNA.webp"/></p>
+</p>
 
-Mask R-CNN is a 2017/2018 model built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN.
+Mask R-CNN is a 2017/2018 framework built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN.
 
 Architecture: Uses a modified Faster R-CNN branch for the object detection part of the problem, and Fully Convolution Network (FCN) for semantic segmentation. The two branches work in parallel. 
-
 * Object Detection Branch: The Faster R-CNN approach to bounding-box object recognition in two steps. 
 	1. Bounding box regression: extracting RoIs in the image using a separate Region Proposal Network (RPN) that proposes region proposals.
 	2. Classification of RoI: determining the class label for each RoI using RoIAlign (an improvement over Faster R-CNN’s RoI Pooling method).
 * Semantic Segmentation Branch: Outputs a binary mask for every RoI using pixel-to-pixel alignment using an FCN. This branch doesn’t use the detection information - bounding box or predicted class - to produce the mask since the two branches work in parallel. For a n-class classification problem, n binary masks are produced - one mask for each class. This is the key to good instance segmentation performance. Convolutional layers in the FCN are particularly useful since they retain spatial orientation information of pixels relative to each other, which is crucial to location-specific tasks like mask generation. 
 
 Key points: 
-For each candidate object, Mask R-CNN outputs a class label, a bounding box offset, and an object mask. 
-RoI Align used instead of RoI Pooling to preserve spatial orientation of features without information loss. 
-Class and mask prediction occur **separately**. A mask is predicted for each class, and the model relies solely on the classification branch to predict the category. 
+* For each candidate object, Mask R-CNN outputs a class label, a bounding box offset, and an object mask. 
+* RoI Align used instead of RoI Pooling to preserve spatial orientation of features without information loss. 
+* Class and mask prediction occur **separately**. A mask is predicted for each class, and the model relies solely on the classification branch to predict the category. 
  
-[Paper](https://arxiv.org/pdf/1703.06870)
-[Official Code](https://github.com/matterport/Mask_RCNN)
-[Community Code Implementations ](https://paperswithcode.com/paper/mask-r-cnn)
+Links:
+* [Paper](https://arxiv.org/pdf/1703.06870)
+* [Official Code](https://github.com/matterport/Mask_RCNN)
+* [Community Code Implementations ](https://paperswithcode.com/paper/mask-r-cnn)
 
  
 
