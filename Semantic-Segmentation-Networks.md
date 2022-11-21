@@ -21,21 +21,14 @@ Metrics Set:
 
 # Feature Pyramid Networks
 
-
 ![fpn](https://user-images.githubusercontent.com/79545481/203040329-962ca971-c52b-4ef0-968d-07714c2a0560.png)
 
-Mask R-CNN is a 2017/2018 framework built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN.
+A Feature Pyramid Network, or FPN, is a feature extractor that takes a single-scale image of an arbitrary size as input, and outputs proportionally sized feature maps at multiple levels, in a fully convolutional fashion. This process is independent of the backbone convolutional architectures.
 
-Architecture: Uses a modified Faster R-CNN branch for the object detection part of the problem, and Fully Convolution Network (FCN) for semantic segmentation. The two branches work in parallel. 
-* Object Detection Branch: The Faster R-CNN approach to bounding-box object recognition in two steps. 
-	1. Bounding box regression: extracting RoIs in the image using a separate Region Proposal Network (RPN) that proposes region proposals.
-	2. Classification of RoI: determining the class label for each RoI using RoIAlign (an improvement over Faster R-CNN’s RoI Pooling method).
-* Semantic Segmentation Branch: Outputs a binary mask for every RoI using pixel-to-pixel alignment using an FCN. This branch doesn’t use the detection information - bounding box or predicted class - to produce the mask since the two branches work in parallel. For a n-class classification problem, n binary masks are produced - one mask for each class. This is the key to good instance segmentation performance. Convolutional layers in the FCN are particularly useful since they retain spatial orientation information of pixels relative to each other, which is crucial to location-specific tasks like mask generation. 
-
-Key points: 
-* For each candidate object, Mask R-CNN outputs a class label, a bounding box offset, and an object mask. 
-* RoI Align used instead of RoI Pooling to preserve spatial orientation of features without information loss. 
-* Class and mask prediction occur **separately**. A mask is predicted for each class, and the model relies solely on the classification branch to predict the category. 
+Architecture: The bottom-up pathway is the feedforward computation of the backbone ConvNet, which computes a feature hierarchy consisting of feature maps at several scales with a scaling step of 2. For the feature pyramid, one pyramid level is defined for each stage. The output of the last layer of each stage is used as a reference set of feature maps. For ResNet, we use the feature activations output by each stage’s last residual block. 
+* Object Detection Branch: To merge low and high resolution features, the FPN is composed of a bottom-up pathway, a top-down pathway and lateral connections. The concatenated feature maps are then processed by a 3 x 3 convolution to produce the output of each stage. Finally,
+each stage of the top-down pathway generates a prediction to detect an object. 
+* Semantic Segmentation Branch: For image segmentation, the authors use two multi-layer perceptrons (MLPs) to generate the masks. On top of each level of the feature pyramid, we apply a small 5×5 MLP to predict 14×14 masks and object scores in a fully convolutional fashion. A second MLP of input size 7×7 is used to handle half octaves. The two MLPs play a similar role as anchors in RPN. The architecture is trained end-to-end.  
  
 Links:
 * [Paper](https://arxiv.org/pdf/1612.03144v2.pdf)
