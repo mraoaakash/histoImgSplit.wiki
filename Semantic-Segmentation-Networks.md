@@ -21,9 +21,8 @@ Metrics Set:
 
 # Feature Pyramid Networks
 
-<p align="center">
-![fpn](https://user-images.githubusercontent.com/79545481/203040150-85ab25b3-5095-456e-beba-2f622e434296.png)
-</p>
+
+![fpn](https://user-images.githubusercontent.com/79545481/203040329-962ca971-c52b-4ef0-968d-07714c2a0560.png)
 
 Mask R-CNN is a 2017/2018 framework built to achieve instance segmentation, a combination of object detection and semantic segmentation. The model detects (a variable number of) objects in an image and generates a high quality segmentation mask for each instance. It's simple to train, flexible, and adds only a small overhead to Faster R-CNN.
 
