@@ -93,6 +93,7 @@ Paper: https://www.sciencedirect.com/science/article/pii/S1361841520302541#bib00
 ![image](https://user-images.githubusercontent.com/79530861/203053566-9a50477d-37fb-482c-bf56-794c9c1ff224.png)
 
 Link to code: [https://github.com/haideralimughal/MSAL-Net](https://github.com/haideralimughal/MSAL-Net)
+
 Link to paper: [https://www.biomedcentral.com/epdf/10.1186/s12911-022-01826-5?sharing_token=yjImoZbIY8SbuWfFCyowd2_BpE1tBhCbnbw3BuzI2RP7Kq-BHTi3Mc3Orclr20DMmmRwcBVFHfjNM1kgmw0jTSSBXyFAUFeGO-hlz_r3KaONdqk9ToYMNrhQQWq3XWKHkFI9DMbJpJAST1LFE40MIhYvPxjaH0xertmTX38vlt4%3D](https://www.biomedcentral.com/epdf/10.1186/s12911-022-01826-5?sharing_token=yjImoZbIY8SbuWfFCyowd2_BpE1tBhCbnbw3BuzI2RP7Kq-BHTi3Mc3Orclr20DMmmRwcBVFHfjNM1kgmw0jTSSBXyFAUFeGO-hlz_r3KaONdqk9ToYMNrhQQWq3XWKHkFI9DMbJpJAST1LFE40MIhYvPxjaH0xertmTX38vlt4%3D)
 
 In this paper, a multiscale attention learning network (MSAL-Net) proposes a network, where the dense dilated convolutions block captures more comprehensive nuclei context information, and a newly modified decoder part is introduced, which integrates with efficient channel attention and boundary refinement modules to effectively learn spatial information for better prediction and further refine the nuclei cell of boundaries. Initially, the encoder structure extracted the spatial information from the input of histopathology images, and the DDC block was used to extract high-level feature maps in the middle part of the network. The decoder structure learned spatial information for better prediction and strengthened the nuclei boundaries. 
@@ -102,4 +103,8 @@ In this paper, a multiscale attention learning network (MSAL-Net) proposes a net
 3. We present an idea of a novel decoder path that combines with the ECA and BR modules to learn the essential feature map, refine the information of nuclei boundaries, and significantly enhance the network performance for accurate decoding
 4. We combine the encoder-decoder architecture with the DDC and ECA + BR modules for nuclei segmentation in histopathology images is present.
 5. The experiments have been carried out on the public nuclei histopathology dataset.
+
+**Encoder:**
+* Structure: In-Block, 4 Residual-Blocks of Resnet 34, pretrained from ImageNet
+* Input: 3 × 512 × 512 with a kernel size of 7 × 7 and stride of 2.
 
