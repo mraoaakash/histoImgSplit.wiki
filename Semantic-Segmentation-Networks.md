@@ -89,3 +89,6 @@ The paper proposes to combine, i.e., hook-up information from the context branch
 
 Paper: https://www.sciencedirect.com/science/article/pii/S1361841520302541#bib0013
 
+# MSAL-Net: Multiscale Attention Learning Network
+![image](https://user-images.githubusercontent.com/79530861/203053566-9a50477d-37fb-482c-bf56-794c9c1ff224.png)
+
