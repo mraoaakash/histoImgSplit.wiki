@@ -53,3 +53,24 @@ Links:
 U-Net is a modified fully Convolutional Neural Network that was introduced for Semantic Segmentation in the medical field (tumour detection). The name of the network comes from the shape of the architecture which forms a 'U'. The architecture is made up of an encoder and a decoder. The encoder extracts features by downsampling the image various times using convolutional layers. The feature vector is then upsampled by decoder using deconvolutional layers. After upsampling, the resulting vector is mapped onto a 1x1 convolutional layer to map it onto a vector which masks the desired classes. Traditional networks at the time upsampled the extracted features directly which often led to loss of clarity in the upsampled picture. UNet solves this problem by implementing shortcut connections between corresponding encoder and decoder blocks. Downsampling occurs at each encoder block and each of these blocks send the features it is processing to the decoder block that is symmetrically opposite to it. This allows the decoder to upsample the images with the help of a 'blueprint', resulting in finer and more accurate results. 
 
 Paper: https://arxiv.org/abs/1505.04597v1
+
+# HookNet: Multi - resolution convolution neural networks for semantic segmentation in histopathology whole - slide images  
+HookNet is a semantic segmentation model specifically for histopathology whole slide images that was proposed by a paper published in the Medical Image Analysis Journal in 2020. The highlight of this paper is that it combines context and details via multiple branches of encoder-decoder convolutional neural networks. It processes concentric Multi -Field view Multi Resolution (MFMR) patches via multiple branches of encoder-decoder models and combines information from different branches via a “hooking” mechanism. 
+
+The aim of HookNet is to produce semantic segmentation by combining information from 
+(1) low-resolution patches with a large field of view, which carry contextual visual information, and 
+(2) high-resolution patches with a small field of view, which carry fine-grained visual information. 
+
+For this purpose, we propose HookNet as a model that consists of two encoder-decoder branches, namely a context branch, which extracts features from input patches containing contextual information, and a target branch, which extracts fine-grained details from the highest resolution input patches for the target segmentation. The key idea of this model is that fine-grained and contextual information can be combined by concatenating feature maps across branches, thereby resembling the process pathologist go through when zooming in and out while examining tissue.
+
+<p align="center">
+<img src="https://ars.els-cdn.com/content/image/1-s2.0-S1361841520302541-gr3.jpg"/></p>
+</p>
+
+Concentric patches with multiple views at multiple resolutions (MFMR patches) are used as input to a dual encoder-decoder model.  Feature maps are down- and up-sampled by a factor 2. In this above example, the feature maps at depth 2 in the decoder part of the context branch comprise the same resolution as the feature maps in the bottleneck of the target branch. To combine contextual information with high-resolution information, feature maps from the context branch were hooked in the target branch before the first decoder layer by cropping and concatenation.
+
+A brief description of the Hooking Mechanism:
+The paper proposes to combine, i.e., hook-up information from the context branch into the target branch via the simple concatenation of feature maps extracted from the decoding paths of the two branches. The choice for concatenation as the operation to combine feature maps is based on the success of skip connections in the original U-Net, which are also using concatenation. Moreover, compared with pre-defined hard-coded operations such as activation-wise multiplication or sum of feature maps, concatenation allows the downstream convolutional layer to learn the optimal operation to combine the features during the parameters optimisation procedure.
+
+Paper: https://www.sciencedirect.com/science/article/pii/S1361841520302541#bib0013
+
