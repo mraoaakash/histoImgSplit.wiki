@@ -127,19 +127,13 @@ The s-net will be quite useful for the project as it identifies tumour regions i
 > # DigiPathAI: A generalized Deep Learning framework for WSI Segmentation & Analysis
 
 <p align="center">
-<img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41598-021-90444-8/MediaObjects/41598_2021_90444_Fig1_HTML.png?as=webp"/></p>
+<img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41598-021-90444-8/MediaObjects/41598_2021_90444_Fig1_HTML.png?as=webp"/>
 </p>
-
-<p align="center">
-<img src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-021-90444-8/MediaObjects/41598_2021_90444_Fig2_HTML.png?as=webp"/></p>
-</p>
-
-
 
 The proposed framework for tissue analysis addresses the following challenges - the large dimensionality of WSIs, insufficient training samples, stain variabilities across labs, and the extraction of _clinically relevant_ features. The framework is a sequence of individual techniques in the preprocessing-training-inference pipeline which together aim to improve efficiency and generalizability. The combination of techniques introduced includes an ensemble segmentation model (consisting of end-to-end trained DenseNet‐121, Inception‐ResNet‐V2, and DeeplabV3Plus networks), division of the WSI into smaller overlapping patches while addressing class imbalances, efficient techniques for inference, and an efficient, patch-based uncertainty estimation framework. 
 
 Framework component specs:
-* Ensemble segmentation model: multiple fully convolutional (FCN) architectures, each independently trained on different subsets of the training data; generated the tumour probability map by averaging the posterior probability maps of all the FCNs
+* Ensemble segmentation model: multiple fully convolutional (FCN) architectures, each independently trained on different subsets of the training data; generated the tumour probability map by averaging the posterior probability maps of all the FCNs (image attached)
 * Training pipeline: patch extraction - overlapping & oversampling techniques, data augmentation schemes employed
 * Inference pipeline: generation of patch coordinate sampling grid from the post-processed tissue mask
 * Lymph node metastases classification: classes - isolated tumour cells, micro-metastasis, macro-metastasis; classification based on their tumour size criteria
