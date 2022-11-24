@@ -67,7 +67,8 @@ Links:
 
 U-Net is a modified fully Convolutional Neural Network that was introduced for Semantic Segmentation in the medical field (tumour detection). The name of the network comes from the shape of the architecture which forms a 'U'. The architecture is made up of an encoder and a decoder. The encoder extracts features by downsampling the image various times using convolutional layers. The feature vector is then upsampled by decoder using deconvolutional layers. After upsampling, the resulting vector is mapped onto a 1x1 convolutional layer to map it onto a vector which masks the desired classes. Traditional networks at the time upsampled the extracted features directly which often led to loss of clarity in the upsampled picture. UNet solves this problem by implementing shortcut connections between corresponding encoder and decoder blocks. Downsampling occurs at each encoder block and each of these blocks send the features it is processing to the decoder block that is symmetrically opposite to it. This allows the decoder to upsample the images with the help of a 'blueprint', resulting in finer and more accurate results. 
 
-Paper: https://arxiv.org/abs/1505.04597v1
+* [Paper](https://arxiv.org/abs/1505.04597v1)
+* [Official Code](https://nn.labml.ai/unet/index.html)
 
 # HookNet: Multi - resolution convolution neural networks for semantic segmentation in histopathology whole - slide images  
 HookNet is a semantic segmentation model specifically for histopathology whole slide images that was proposed by a paper published in the Medical Image Analysis Journal in 2020. The highlight of this paper is that it combines context and details via multiple branches of encoder-decoder convolutional neural networks. It processes concentric Multi -Field view Multi Resolution (MFMR) patches via multiple branches of encoder-decoder models and combines information from different branches via a “hooking” mechanism. 
