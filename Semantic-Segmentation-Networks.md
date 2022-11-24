@@ -124,10 +124,27 @@ The s-net will be quite useful for the project as it identifies tumour regions i
 * [Paper](https://sci-hub.se/10.1038/s42256-019-0052-1)
 * [Code](https://github.com/zizhaozhang/nmi-wsi-diagnosis)
 
+> # DigiPathAI: A generalized Deep Learning framework for WSI Segmentation & Analysis
+
+<p align="center">
+<img src="https://www.nature.com/articles/s41598-021-90444-8/figures/1"/></p>
+</p>
+
+The proposed framework for tissue analysis addresses the following challenges - the large dimensionality of WSIs, insufficient training samples, stain variabilities across labs, and the extraction of _clinically relevant_ features. The framework is a sequence of individual techniques in the preprocessing-training-inference pipeline which together aim to improve efficiency and generalizability. The combination of techniques introduced includes an ensemble segmentation model (consisting of end-to-end trained DenseNet‐121, Inception‐ResNet‐V2, and DeeplabV3Plus networks), division of the WSI into smaller overlapping patches while addressing class imbalances, efficient techniques for inference, and an efficient, patch-based uncertainty estimation framework. 
+
+Framework component specs:
+* Ensemble segmentation model: multiple fully convolutional (FCN) architectures, each independently trained on different subsets of the training data; generated the tumour probability map by averaging the posterior probability maps of all the FCNs
+* Training pipeline: patch extraction - overlapping & oversampling techniques, data augmentation schemes employed
+* Inference pipeline: generation of patch coordinate sampling grid from the post-processed tissue mask
+* Lymph node metastases classification: classes - isolated tumour cells, micro-metastasis, macro-metastasis; classification based on their tumour size criteria
+* Uncertainty estimation: patch-based framework to estimate data and model (parameter) specific uncertainties
+
+* The entire framework along with the trained models and the related documentation are made freely available at [GitHub](https://github.com/haranrk/DigiPathAI) and [PyPi](https://pypi.org/project/DigiPathAI/). 
+* [Paper](https://www.nature.com/articles/s41598-021-90444-8)
+* [Code](https://github.com/haranrk/DigiPathAI)
 
 # Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels
-
-![Graphical Abstract ](https://ars.els-cdn.com/content/image/1-s2.0-S1361841522001347-gr2.jpg)
+![Graphical Abstract](https://ars.els-cdn.com/content/image/1-s2.0-S1361841522001347-gr2.jpg)
 
 Tissue-level semantic segmentation is a vital step in computational pathology. Fully-supervised models have already achieved outstanding performance with dense pixel-level annotations. However, drawing such labels on the giga-pixel whole slide images is extremely expensive and time-consuming. In this paper, the authors use only patch-level classification labels to achieve tissue semantic segmentation on histopathology images, finally reducing the annotation efforts. They propose a two-step model including a classification and a segmentation phases. For the classification phase, they propose a CAM-based model (Class Activation Map) to generate pseudo masks by patch-level labels. In the segmentation phase, they achieve tissue semantic segmentation by their propose Multi-Layer Pseudo-Supervision. Several technical novelties have been proposed to reduce the information gap between pixel-level and patch-level annotations. They conduct several experiments to evaluate their proposed model on two datasets. Our proposed model outperforms five state-of-the-art WSSS approaches. By comparing with manual labelling on a randomly sampled 100 patches dataset, patch-level labelling can greatly reduce the annotation time from hours to minutes.
 
