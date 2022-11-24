@@ -88,8 +88,8 @@ Concentric patches with multiple views at multiple resolutions (MFMR patches) ar
 A brief description of the Hooking Mechanism:
 The paper proposes to combine, i.e., hook-up information from the context branch into the target branch via the simple concatenation of feature maps extracted from the decoding paths of the two branches. The choice for concatenation as the operation to combine feature maps is based on the success of skip connections in the original U-Net, which are also using concatenation. Moreover, compared with pre-defined hard-coded operations such as activation-wise multiplication or sum of feature maps, concatenation allows the downstream convolutional layer to learn the optimal operation to combine the features during the parameters optimisation procedure.
 
-*[Paper] (https://www.sciencedirect.com/science/article/pii/S1361841520302541#bib0013)
-*[Code] (https://github.com/DIAGNijmegen/pathology-hooknet)
+* [Paper](https://www.sciencedirect.com/science/article/pii/S1361841520302541#bib0013)
+* [Official Code](https://github.com/DIAGNijmegen/pathology-hooknet)
 
 # MSAL-Net: Multiscale Attention Learning Network
 ![image](https://user-images.githubusercontent.com/79530861/203053566-9a50477d-37fb-482c-bf56-794c9c1ff224.png)
