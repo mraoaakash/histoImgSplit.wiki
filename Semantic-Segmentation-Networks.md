@@ -112,7 +112,7 @@ In this paper, a multiscale attention learning network (MSAL-Net) proposes a net
 
 # ZhangNet: WSI Diagnosis
 
-![ZhangNet Pipeline](https://imgur.com/a/IEXpi3G)
+[Imgur](https://imgur.com/EHiBbyK)
 
 NOTE: ZhangNet is not the official name of the model. 
 The model takes tiled WSIs of H&E stained images as input and outputs general large-scale segmentation of tumour and stromal regions, ROIs and a written diagnoses.
