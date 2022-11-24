@@ -109,3 +109,16 @@ In this paper, a multiscale attention learning network (MSAL-Net) proposes a net
 * Structure: In-Block, 4 Residual-Blocks of Resnet 34, pretrained from ImageNet
 * Input: 3 × 512 × 512 with a kernel size of 7 × 7 and stride of 2.
 
+
+# ZhangNet: WSI Diagnosis
+
+![ZhangNet Pipeline](https://imgur.com/a/IEXpi3G)
+
+NOTE: ZhangNet is not the official name of the model. 
+The model takes tiled WSIs of H&E stained images as input and outputs general large-scale segmentation of tumour and stromal regions, ROIs and a written diagnoses.
+The AI system consists of three main neural networks: the scanner network (s-net), the diagnose network (d-net) and the aggregator network (a-net). In brief, the s-net ingests the WSI as inputs and automatically detects tumour regions in the images. Convolutional neural networks (CNN) was used in the s-net to manage tumor detection and cellular-level characterization. Once the tumour regions were detected, it further segments into ROIs for diagnostics. The d-net takes the ROI from s-net as inputs, and further characterizes by extracting pathological features and showing feature-aware network attention to explain the network for interpretations. The d-net is developed by using fully connected recurrent neural networks (RNN). Finally, the a-net integrates all the characterized features and provides the final diagnosis. The a-net is implemented as a three-layer fully connected neural network that takes the features and predict the final labels.
+
+The s-net will be quite useful for the project as it identifies tumour regions in the images quite well.
+
+* [Paper](https://sci-hub.se/10.1038/s42256-019-0052-1)
+* [Code](https://github.com/zizhaozhang/nmi-wsi-diagnosis)
