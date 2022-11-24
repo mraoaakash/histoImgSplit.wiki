@@ -126,7 +126,8 @@ The s-net will be quite useful for the project as it identifies tumour regions i
 
 
 # Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels
-![Graphical Abstract](https://ars.els-cdn.com/content/image/1-s2.0-S1361841522001347-gr2.jpg)
+
+![Graphical Abstract ](https://ars.els-cdn.com/content/image/1-s2.0-S1361841522001347-gr2.jpg)
 
 Tissue-level semantic segmentation is a vital step in computational pathology. Fully-supervised models have already achieved outstanding performance with dense pixel-level annotations. However, drawing such labels on the giga-pixel whole slide images is extremely expensive and time-consuming. In this paper, the authors use only patch-level classification labels to achieve tissue semantic segmentation on histopathology images, finally reducing the annotation efforts. They propose a two-step model including a classification and a segmentation phases. For the classification phase, they propose a CAM-based model (Class Activation Map) to generate pseudo masks by patch-level labels. In the segmentation phase, they achieve tissue semantic segmentation by their propose Multi-Layer Pseudo-Supervision. Several technical novelties have been proposed to reduce the information gap between pixel-level and patch-level annotations. They conduct several experiments to evaluate their proposed model on two datasets. Our proposed model outperforms five state-of-the-art WSSS approaches. By comparing with manual labelling on a randomly sampled 100 patches dataset, patch-level labelling can greatly reduce the annotation time from hours to minutes.
 
