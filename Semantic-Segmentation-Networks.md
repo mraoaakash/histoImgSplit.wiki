@@ -155,3 +155,22 @@ This paper is extremely relevant as they not only do segmentation but specify an
 * [Paper](https://www.sciencedirect.com/science/article/pii/S1361841522001347#bib0013)
 * [Code](https://github.com/ChuHan89/WSSS-Tissue)
 
+
+# HistoSegNet
+
+It is essentially the implementation of SenNet in histopathology. Here, we use the ADP database, with digital pathology patches of different healthy histological tissues with different stains from the same medical institute. These patches are labeled from a hierarchical histological tissue type (HTT) taxonomy. The patches are sized 1088 × 1088 and scanned at 0.25μm/pixel. “Background” for non-tissue regions and “Other” were added as further labels for non-functional tissue regions, totalling to glandular, vascular, background and other. We further separate these 31 tissues into morphological (28 in total, plus “Background”) and functional (3 in total, plus “Background” and “Other”) types. It was found that hand-annotating each patch took about 18.7 minutes for the morphological types and 2.6 minutes for the functional types (Interesting observation). The model uses various methods such as gradient based class activation mapping and implements the used of confidence scores to reinforce parts of the segmentation process
+
+![Screenshot 2022-11-25 at 10 48 40 AM](https://user-images.githubusercontent.com/69803820/203907988-eb592784-3285-4421-b27c-df855d706c13.png)
+
+
+Four-stage HistoSeg process. A patch is extracted from a WSI (Patches are extracted with 25% overlap) and passed to the first phase:
+1. The first phase uses a CNN to predict possible tissue classes
+2. The second phase uses a segmentation network to predict possible pixel level activation maps
+3. The third phase carried out an adjustment of the activation maps with additional information, obtained from the overlapping patches and then passes this to the fourth phase
+4. The Fourth phase is the post processing stage that is involved in stitching up the individual patch level segmentation maps to the slide level.
+
+![Screenshot 2022-11-25 at 11 15 11 AM](https://user-images.githubusercontent.com/69803820/203909408-3823275e-cdcb-41ba-a4b8-f15319735e2b.png)
+
+Resources:
+- [Paper](https://openaccess.thecvf.com/content_ICCV_2019/papers/Chan_HistoSegNet_Semantic_Segmentation_of_Histological_Tissue_Type_in_Whole_Slide_ICCV_2019_paper.pdf)
+- [code](https://github.com/jyotidabass/Histosegnet-semantic-segmentation-of-histological-tissue-type-WSI)
