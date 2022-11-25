@@ -1,4 +1,4 @@
-> # Multi Level Pseudo Supervised Semantic Segmentation 
+# Multi Level Pseudo Supervised Semantic Segmentation 
 Consists of a two network system that is used to alleviate annotation efforts for multi-cable mask datasets by implementing a method called pseudo-supervision. In this process, a model is trained with a limited dataset that uses Class Activation Mapping as a foundation to generate patch level segmentation masks. This process is streamlined using various procedures such as Progressive Dropout Attention and a classification gate mechanism to generate representative pseudo-masks for a given patch. The above procedure is the first phase, known as the classification phase (of two) in the model. The second phase, called the segmentation phase, involves training a semantic segmentation network using these generates pseudo-masks as supervision. These steps together coin the word "Pseudo-supervision".
 
 Models Used:
@@ -10,8 +10,8 @@ Dataset Used (Images were of size 224x224):
 - BCSS-WSSS (Breast Cancer Semantic Segmentation - Weakly Supervised Semantic Segmentation Dataset) with the batch size set to 40
 
 Links:
-- Code: https://github.com/ChuHan89/WSSS-Tissue
-- Paper: https://www.sciencedirect.com/science/article/pii/S1361841522001347?via%3Dihub
+- (Code)[https://github.com/ChuHan89/WSSS-Tissue]
+- (Paper)[https://www.sciencedirect.com/science/article/pii/S1361841522001347?via%3Dihub]
 
 Metrics Set:
 - Random Horizontal and vertical flips were carried out with p=0.5
@@ -154,3 +154,4 @@ This paper is extremely relevant as they not only do segmentation but specify an
 
 * [Paper](https://www.sciencedirect.com/science/article/pii/S1361841522001347#bib0013)
 * [Code](https://github.com/ChuHan89/WSSS-Tissue)
+
