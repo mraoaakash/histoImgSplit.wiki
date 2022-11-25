@@ -145,17 +145,6 @@ Availability:
 * [Paper](https://www.nature.com/articles/s41598-021-90444-8)
 * [Code](https://github.com/haranrk/DigiPathAI)
 
-# Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels
-![Graphical Abstract ](https://github.com/ChuHan89/WSSS-Tissue/raw/main/workflow.png)
-
-Tissue-level semantic segmentation is a vital step in computational pathology. Fully-supervised models have already achieved outstanding performance with dense pixel-level annotations. However, drawing such labels on the giga-pixel whole slide images is extremely expensive and time-consuming. In this paper, the authors use only patch-level classification labels to achieve tissue semantic segmentation on histopathology images, finally reducing the annotation efforts. They propose a two-step model including a classification and a segmentation phases. For the classification phase, they propose a CAM-based model (Class Activation Map) to generate pseudo masks by patch-level labels. In the segmentation phase, they achieve tissue semantic segmentation by their propose Multi-Layer Pseudo-Supervision. Several technical novelties have been proposed to reduce the information gap between pixel-level and patch-level annotations. They conduct several experiments to evaluate their proposed model on two datasets. Our proposed model outperforms five state-of-the-art WSSS approaches. By comparing with manual labelling on a randomly sampled 100 patches dataset, patch-level labelling can greatly reduce the annotation time from hours to minutes.
-
-This paper is extremely relevant as they not only do segmentation but specify an approach to resolve possibly our biggest barrier - annotation. 
-
-* [Paper](https://www.sciencedirect.com/science/article/pii/S1361841522001347#bib0013)
-* [Code](https://github.com/ChuHan89/WSSS-Tissue)
-
-
 # HistoSegNet
 
 It is essentially the implementation of SenNet in histopathology. Here, we use the ADP database, with digital pathology patches of different healthy histological tissues with different stains from the same medical institute. These patches are labeled from a hierarchical histological tissue type (HTT) taxonomy. The patches are sized 1088 × 1088 and scanned at 0.25μm/pixel. “Background” for non-tissue regions and “Other” were added as further labels for non-functional tissue regions, totalling to glandular, vascular, background and other. We further separate these 31 tissues into morphological (28 in total, plus “Background”) and functional (3 in total, plus “Background” and “Other”) types. It was found that hand-annotating each patch took about 18.7 minutes for the morphological types and 2.6 minutes for the functional types (Interesting observation). The model uses various methods such as gradient based class activation mapping and implements the used of confidence scores to reinforce parts of the segmentation process
