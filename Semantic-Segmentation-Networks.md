@@ -176,7 +176,7 @@ Code: [https://github.com/ChristophReich1996/Cell-DETR](https://github.com/Chris
 * Architecture of the end-to-end instance segmentation network, with brightfield specimen image input and an instance segmentation prediction as output. The backbone CNN encoder extracts image features that then feed into both the transformer encoder-decoder for class and bounding box prediction, as well as to the CNN decoder for segmentation. The transformer encoded features, as well as the transformer decoded features, are feed into a multi-head-attention module and together with the image features from the CNN backbone feed into the CNN decoder for segmentation. Skip connections additionally bridge between the backbone CNN encoder and the CNN decoder. Input and output resolution is 128 × 128 pixels.
 * The CNN encoder extracts image features of the brightfield specimen image input. It is based on four ResNet-like blocks with 64, 128, 256 and 256 convolutional filters. After each block a 2 × 2 average pooling layer is utilised to downsample the intermediate feature maps. The Cell-DETR variants employ different activations and convolutions.
 
-# BE-Net
+# BE-Net (Weakly Supervised Semantic Segmentation with Boundary Exploration)
 
 <img width="606" alt="2022-11-25" src="https://user-images.githubusercontent.com/79545481/203920667-3413bd5b-1388-4f2b-9726-06df662be48d.png">
 
