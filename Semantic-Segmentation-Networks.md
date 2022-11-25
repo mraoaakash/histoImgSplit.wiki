@@ -10,8 +10,8 @@ Dataset Used (Images were of size 224x224):
 - BCSS-WSSS (Breast Cancer Semantic Segmentation - Weakly Supervised Semantic Segmentation Dataset) with the batch size set to 40
 
 Links:
-- (Code)[https://github.com/ChuHan89/WSSS-Tissue]
-- (Paper)[https://www.sciencedirect.com/science/article/pii/S1361841522001347?via%3Dihub]
+- [Code](https://github.com/ChuHan89/WSSS-Tissue)
+- [Paper](https://www.sciencedirect.com/science/article/pii/S1361841522001347?via%3Dihub)
 
 Metrics Set:
 - Random Horizontal and vertical flips were carried out with p=0.5
